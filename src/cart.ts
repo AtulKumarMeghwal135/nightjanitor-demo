@@ -22,6 +22,6 @@ export function sizeLabel(count: number): string {
 }
 
 export function parseQty(text: string): number {
-  const value = parseInt(text, 10);
+  const value = Number.parseInt(text, 10);
   return isNaN(value) ? 0 : value;
 }
