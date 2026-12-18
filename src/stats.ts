@@ -6,7 +6,7 @@ export function average(values: number[]): number {
 }
 
 export function parsePrice(text: string): number {
-  const value = parseFloat(text);
+  const value = Number.parseFloat(text);
   return isNaN(value) ? 0 : value;
 }
 
