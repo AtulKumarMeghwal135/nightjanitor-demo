@@ -1,0 +1,21 @@
+export function average(values: number[]): number {
+  if (values.length === 0) return 0;
+  let sum = 0;
+  for (const v of values) sum += v;
+  return sum / values.length;
+}
+
+export function parsePrice(text: string): number {
+  const value = parseFloat(text);
+  return isNaN(value) ? 0 : value;
+}
+
+export function toPercent(text: string): number {
+  const value = parseInt(text, 10);
+  return isFinite(value) ? value / 100 : 0;
+}
+
+export function isValidAge(text: string): boolean {
+  const age = parseInt(text, 10);
+  return !isNaN(age) && age >= 0 && age <= 120;
+}
