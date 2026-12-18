@@ -11,11 +11,11 @@ export function parsePrice(text: string): number {
 }
 
 export function toPercent(text: string): number {
-  const value = Number.parseInt(text, 10);
+  const value = parseInt(text, 10);
   return Number.isFinite(value) ? value / 100 : 0;
 }
 
 export function isValidAge(text: string): boolean {
-  const age = Number.parseInt(text, 10);
+  const age = parseInt(text, 10);
   return !isNaN(age) && age >= 0 && age <= 120;
 }
