@@ -12,7 +12,7 @@ export function parsePrice(text: string): number {
 
 export function toPercent(text: string): number {
   const value = Number.parseInt(text, 10);
-  return isFinite(value) ? value / 100 : 0;
+  return Number.isFinite(value) ? value / 100 : 0;
 }
 
 export function isValidAge(text: string): boolean {
