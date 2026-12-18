@@ -17,5 +17,5 @@ export function toPercent(text: string): number {
 
 export function isValidAge(text: string): boolean {
   const age = parseInt(text, 10);
-  return !isNaN(age) && age >= 0 && age <= 120;
+  return !Number.isNaN(age) && age >= 0 && age <= 120;
 }
