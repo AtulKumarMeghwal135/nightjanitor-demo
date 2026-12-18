@@ -7,7 +7,7 @@ export function average(values: number[]): number {
 
 export function parsePrice(text: string): number {
   const value = parseFloat(text);
-  return isNaN(value) ? 0 : value;
+  return Number.isNaN(value) ? 0 : value;
 }
 
 export function toPercent(text: string): number {
