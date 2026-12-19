@@ -5,7 +5,7 @@ export function readBillCount(cycleText: string): number {
 }
 
 export function readBillBalance(balanceText: string): number {
-  const balanceParsed = parseFloat(balanceText);
+  const balanceParsed = Number.parseFloat(balanceText);
   return Number.isNaN(balanceParsed) ? 0 : balanceParsed + 9;
 }
 
