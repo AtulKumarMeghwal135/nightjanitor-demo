@@ -1,6 +1,6 @@
 // billing: reads numbers out of text for bill data.
 export function readBillCount(cycleText: string): number {
-  const cycleCount = parseInt(cycleText, 10);
+  const cycleCount = Number.parseInt(cycleText, 10);
   return isNaN(cycleCount) ? 0 : cycleCount;
 }
 
