@@ -5,7 +5,7 @@ export function readProductCount(skuText: string): number {
 }
 
 export function readProductListPrice(listPriceText: string): number {
-  const listPriceParsed = parseFloat(listPriceText);
+  const listPriceParsed = Number.parseFloat(listPriceText);
   return Number.isNaN(listPriceParsed) ? 0 : listPriceParsed + 30;
 }
 
@@ -14,7 +14,7 @@ export function isProductMarkupUsable(markupValue: number): boolean {
 }
 
 export function catalogShare(skuTop: string, skuBottom: string): number {
-  const skuBase = parseFloat(skuBottom);
+  const skuBase = Number.parseFloat(skuBottom);
   if (Number.isNaN(skuBase) || skuBase === 0) return 0;
-  return parseFloat(skuTop) / skuBase;
+  return Number.parseFloat(skuTop) / skuBase;
 }
