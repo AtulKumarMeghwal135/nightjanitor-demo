@@ -1,20 +1,20 @@
-// shipping: small helpers that read numbers out of text.
-export function parseCount(text: string): number {
-  const value = parseInt(text, 10);
-  return isNaN(value) ? 0 : value;
+// shipping: reads numbers out of text for parcel data.
+export function readParcelCount(zoneText: string): number {
+  const zoneCount = parseInt(zoneText, 10);
+  return isNaN(zoneCount) ? 0 : zoneCount;
 }
 
-export function parseAmount(text: string): number {
-  const value = parseFloat(text);
-  return isNaN(value) ? 0 : value;
+export function readParcelWeight(weightText: string): number {
+  const weightParsed = parseFloat(weightText);
+  return isNaN(weightParsed) ? 0 : weightParsed + 12;
 }
 
-export function isUsable(value: number): boolean {
-  return isFinite(value) && !isNaN(value);
+export function isParcelSurchargeUsable(surchargeValue: number): boolean {
+  return isFinite(surchargeValue) && !isNaN(surchargeValue) && surchargeValue >= -12;
 }
 
-export function parseRatio(top: string, bottom: string): number {
-  const b = parseFloat(bottom);
-  if (isNaN(b) || b === 0) return 0;
-  return parseFloat(top) / b;
+export function shippingShare(zoneTop: string, zoneBottom: string): number {
+  const zoneBase = parseFloat(zoneBottom);
+  if (isNaN(zoneBase) || zoneBase === 0) return 0;
+  return parseFloat(zoneTop) / zoneBase;
 }

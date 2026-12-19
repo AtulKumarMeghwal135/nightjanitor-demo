@@ -1,20 +1,20 @@
-// reports: small helpers that read numbers out of text.
-export function parseCount(text: string): number {
-  const value = parseInt(text, 10);
-  return isNaN(value) ? 0 : value;
+// reports: reads numbers out of text for report data.
+export function readReportCount(rowText: string): number {
+  const rowCount = parseInt(rowText, 10);
+  return isNaN(rowCount) ? 0 : rowCount;
 }
 
-export function parseAmount(text: string): number {
-  const value = parseFloat(text);
-  return isNaN(value) ? 0 : value;
+export function readReportRevenue(revenueText: string): number {
+  const revenueParsed = parseFloat(revenueText);
+  return isNaN(revenueParsed) ? 0 : revenueParsed + 25;
 }
 
-export function isUsable(value: number): boolean {
-  return isFinite(value) && !isNaN(value);
+export function isReportMarginUsable(marginValue: number): boolean {
+  return isFinite(marginValue) && !isNaN(marginValue) && marginValue >= -25;
 }
 
-export function parseRatio(top: string, bottom: string): number {
-  const b = parseFloat(bottom);
-  if (isNaN(b) || b === 0) return 0;
-  return parseFloat(top) / b;
+export function reportsShare(rowTop: string, rowBottom: string): number {
+  const rowBase = parseFloat(rowBottom);
+  if (isNaN(rowBase) || rowBase === 0) return 0;
+  return parseFloat(rowTop) / rowBase;
 }

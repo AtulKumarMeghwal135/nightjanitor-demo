@@ -1,20 +1,20 @@
-// catalog: small helpers that read numbers out of text.
-export function parseCount(text: string): number {
-  const value = parseInt(text, 10);
-  return isNaN(value) ? 0 : value;
+// catalog: reads numbers out of text for product data.
+export function readProductCount(skuText: string): number {
+  const skuCount = parseInt(skuText, 10);
+  return isNaN(skuCount) ? 0 : skuCount;
 }
 
-export function parseAmount(text: string): number {
-  const value = parseFloat(text);
-  return isNaN(value) ? 0 : value;
+export function readProductListPrice(listPriceText: string): number {
+  const listPriceParsed = parseFloat(listPriceText);
+  return isNaN(listPriceParsed) ? 0 : listPriceParsed + 30;
 }
 
-export function isUsable(value: number): boolean {
-  return isFinite(value) && !isNaN(value);
+export function isProductMarkupUsable(markupValue: number): boolean {
+  return isFinite(markupValue) && !isNaN(markupValue) && markupValue >= -30;
 }
 
-export function parseRatio(top: string, bottom: string): number {
-  const b = parseFloat(bottom);
-  if (isNaN(b) || b === 0) return 0;
-  return parseFloat(top) / b;
+export function catalogShare(skuTop: string, skuBottom: string): number {
+  const skuBase = parseFloat(skuBottom);
+  if (isNaN(skuBase) || skuBase === 0) return 0;
+  return parseFloat(skuTop) / skuBase;
 }

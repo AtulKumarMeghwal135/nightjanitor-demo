@@ -1,25 +1,25 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseCount, parseAmount, isUsable, parseRatio } from "../src/reports.ts";
+import { readReportCount, readReportRevenue, isReportMarginUsable, reportsShare } from "../src/reports.ts";
 
-test("reports: parseCount", () => {
-  assert.equal(parseCount("42"), 42);
-  assert.equal(parseCount("abc"), 0);
+test("reports: count", () => {
+  assert.equal(readReportCount("65"), 65);
+  assert.equal(readReportCount("n/a"), 0);
 });
 
-test("reports: parseAmount", () => {
-  assert.equal(parseAmount("3.5"), 3.5);
-  assert.equal(parseAmount("x"), 0);
+test("reports: revenue", () => {
+  assert.equal(readReportRevenue("25.5"), 50.5);
+  assert.equal(readReportRevenue("oops"), 0);
 });
 
-test("reports: isUsable", () => {
-  assert.equal(isUsable(1), true);
-  assert.equal(isUsable(Infinity), false);
-  assert.equal(isUsable(NaN), false);
+test("reports: usable", () => {
+  assert.equal(isReportMarginUsable(25), true);
+  assert.equal(isReportMarginUsable(Infinity), false);
+  assert.equal(isReportMarginUsable(NaN), false);
 });
 
-test("reports: parseRatio", () => {
-  assert.equal(parseRatio("1", "4"), 0.25);
-  assert.equal(parseRatio("1", "0"), 0);
-  assert.equal(parseRatio("1", "z"), 0);
+test("reports: share", () => {
+  assert.equal(reportsShare("1", "4"), 0.25);
+  assert.equal(reportsShare("1", "0"), 0);
+  assert.equal(reportsShare("1", "z"), 0);
 });

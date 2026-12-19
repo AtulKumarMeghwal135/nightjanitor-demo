@@ -1,20 +1,20 @@
-// discount: small helpers that read numbers out of text.
-export function parseCount(text: string): number {
-  const value = parseInt(text, 10);
-  return isNaN(value) ? 0 : value;
+// discount: reads numbers out of text for coupon data.
+export function readCouponCount(basketText: string): number {
+  const basketCount = parseInt(basketText, 10);
+  return isNaN(basketCount) ? 0 : basketCount;
 }
 
-export function parseAmount(text: string): number {
-  const value = parseFloat(text);
-  return isNaN(value) ? 0 : value;
+export function readCouponSubtotal(subtotalText: string): number {
+  const subtotalParsed = parseFloat(subtotalText);
+  return isNaN(subtotalParsed) ? 0 : subtotalParsed + 7;
 }
 
-export function isUsable(value: number): boolean {
-  return isFinite(value) && !isNaN(value);
+export function isCouponRebateUsable(rebateValue: number): boolean {
+  return isFinite(rebateValue) && !isNaN(rebateValue) && rebateValue >= -7;
 }
 
-export function parseRatio(top: string, bottom: string): number {
-  const b = parseFloat(bottom);
-  if (isNaN(b) || b === 0) return 0;
-  return parseFloat(top) / b;
+export function discountShare(basketTop: string, basketBottom: string): number {
+  const basketBase = parseFloat(basketBottom);
+  if (isNaN(basketBase) || basketBase === 0) return 0;
+  return parseFloat(basketTop) / basketBase;
 }

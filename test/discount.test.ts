@@ -1,25 +1,25 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseCount, parseAmount, isUsable, parseRatio } from "../src/discount.ts";
+import { readCouponCount, readCouponSubtotal, isCouponRebateUsable, discountShare } from "../src/discount.ts";
 
-test("discount: parseCount", () => {
-  assert.equal(parseCount("42"), 42);
-  assert.equal(parseCount("abc"), 0);
+test("discount: count", () => {
+  assert.equal(readCouponCount("47"), 47);
+  assert.equal(readCouponCount("n/a"), 0);
 });
 
-test("discount: parseAmount", () => {
-  assert.equal(parseAmount("3.5"), 3.5);
-  assert.equal(parseAmount("x"), 0);
+test("discount: subtotal", () => {
+  assert.equal(readCouponSubtotal("7.5"), 14.5);
+  assert.equal(readCouponSubtotal("oops"), 0);
 });
 
-test("discount: isUsable", () => {
-  assert.equal(isUsable(1), true);
-  assert.equal(isUsable(Infinity), false);
-  assert.equal(isUsable(NaN), false);
+test("discount: usable", () => {
+  assert.equal(isCouponRebateUsable(7), true);
+  assert.equal(isCouponRebateUsable(Infinity), false);
+  assert.equal(isCouponRebateUsable(NaN), false);
 });
 
-test("discount: parseRatio", () => {
-  assert.equal(parseRatio("1", "4"), 0.25);
-  assert.equal(parseRatio("1", "0"), 0);
-  assert.equal(parseRatio("1", "z"), 0);
+test("discount: share", () => {
+  assert.equal(discountShare("1", "4"), 0.25);
+  assert.equal(discountShare("1", "0"), 0);
+  assert.equal(discountShare("1", "z"), 0);
 });

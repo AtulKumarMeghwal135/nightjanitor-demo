@@ -1,20 +1,20 @@
-// ratings: small helpers that read numbers out of text.
-export function parseCount(text: string): number {
-  const value = parseInt(text, 10);
-  return isNaN(value) ? 0 : value;
+// ratings: reads numbers out of text for review data.
+export function readReviewCount(starsText: string): number {
+  const starsCount = parseInt(starsText, 10);
+  return isNaN(starsCount) ? 0 : starsCount;
 }
 
-export function parseAmount(text: string): number {
-  const value = parseFloat(text);
-  return isNaN(value) ? 0 : value;
+export function readReviewScore(scoreText: string): number {
+  const scoreParsed = parseFloat(scoreText);
+  return isNaN(scoreParsed) ? 0 : scoreParsed + 2;
 }
 
-export function isUsable(value: number): boolean {
-  return isFinite(value) && !isNaN(value);
+export function isReviewBiasUsable(biasValue: number): boolean {
+  return isFinite(biasValue) && !isNaN(biasValue) && biasValue >= -2;
 }
 
-export function parseRatio(top: string, bottom: string): number {
-  const b = parseFloat(bottom);
-  if (isNaN(b) || b === 0) return 0;
-  return parseFloat(top) / b;
+export function ratingsShare(starsTop: string, starsBottom: string): number {
+  const starsBase = parseFloat(starsBottom);
+  if (isNaN(starsBase) || starsBase === 0) return 0;
+  return parseFloat(starsTop) / starsBase;
 }

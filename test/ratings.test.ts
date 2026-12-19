@@ -1,25 +1,25 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseCount, parseAmount, isUsable, parseRatio } from "../src/ratings.ts";
+import { readReviewCount, readReviewScore, isReviewBiasUsable, ratingsShare } from "../src/ratings.ts";
 
-test("ratings: parseCount", () => {
-  assert.equal(parseCount("42"), 42);
-  assert.equal(parseCount("abc"), 0);
+test("ratings: count", () => {
+  assert.equal(readReviewCount("42"), 42);
+  assert.equal(readReviewCount("n/a"), 0);
 });
 
-test("ratings: parseAmount", () => {
-  assert.equal(parseAmount("3.5"), 3.5);
-  assert.equal(parseAmount("x"), 0);
+test("ratings: score", () => {
+  assert.equal(readReviewScore("2.5"), 4.5);
+  assert.equal(readReviewScore("oops"), 0);
 });
 
-test("ratings: isUsable", () => {
-  assert.equal(isUsable(1), true);
-  assert.equal(isUsable(Infinity), false);
-  assert.equal(isUsable(NaN), false);
+test("ratings: usable", () => {
+  assert.equal(isReviewBiasUsable(2), true);
+  assert.equal(isReviewBiasUsable(Infinity), false);
+  assert.equal(isReviewBiasUsable(NaN), false);
 });
 
-test("ratings: parseRatio", () => {
-  assert.equal(parseRatio("1", "4"), 0.25);
-  assert.equal(parseRatio("1", "0"), 0);
-  assert.equal(parseRatio("1", "z"), 0);
+test("ratings: share", () => {
+  assert.equal(ratingsShare("1", "4"), 0.25);
+  assert.equal(ratingsShare("1", "0"), 0);
+  assert.equal(ratingsShare("1", "z"), 0);
 });

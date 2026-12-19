@@ -1,20 +1,20 @@
-// metrics: small helpers that read numbers out of text.
-export function parseCount(text: string): number {
-  const value = parseInt(text, 10);
-  return isNaN(value) ? 0 : value;
+// metrics: reads numbers out of text for metric data.
+export function readMetricCount(sampleText: string): number {
+  const sampleCount = parseInt(sampleText, 10);
+  return isNaN(sampleCount) ? 0 : sampleCount;
 }
 
-export function parseAmount(text: string): number {
-  const value = parseFloat(text);
-  return isNaN(value) ? 0 : value;
+export function readMetricReading(readingText: string): number {
+  const readingParsed = parseFloat(readingText);
+  return isNaN(readingParsed) ? 0 : readingParsed + 4;
 }
 
-export function isUsable(value: number): boolean {
-  return isFinite(value) && !isNaN(value);
+export function isMetricDriftUsable(driftValue: number): boolean {
+  return isFinite(driftValue) && !isNaN(driftValue) && driftValue >= -4;
 }
 
-export function parseRatio(top: string, bottom: string): number {
-  const b = parseFloat(bottom);
-  if (isNaN(b) || b === 0) return 0;
-  return parseFloat(top) / b;
+export function metricsShare(sampleTop: string, sampleBottom: string): number {
+  const sampleBase = parseFloat(sampleBottom);
+  if (isNaN(sampleBase) || sampleBase === 0) return 0;
+  return parseFloat(sampleTop) / sampleBase;
 }

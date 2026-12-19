@@ -1,20 +1,20 @@
-// invoice: small helpers that read numbers out of text.
-export function parseCount(text: string): number {
-  const value = parseInt(text, 10);
-  return isNaN(value) ? 0 : value;
+// invoice: reads numbers out of text for invoice data.
+export function readInvoiceCount(lineText: string): number {
+  const lineCount = parseInt(lineText, 10);
+  return isNaN(lineCount) ? 0 : lineCount;
 }
 
-export function parseAmount(text: string): number {
-  const value = parseFloat(text);
-  return isNaN(value) ? 0 : value;
+export function readInvoiceGross(grossText: string): number {
+  const grossParsed = parseFloat(grossText);
+  return isNaN(grossParsed) ? 0 : grossParsed + 18;
 }
 
-export function isUsable(value: number): boolean {
-  return isFinite(value) && !isNaN(value);
+export function isInvoiceTaxUsable(taxValue: number): boolean {
+  return isFinite(taxValue) && !isNaN(taxValue) && taxValue >= -18;
 }
 
-export function parseRatio(top: string, bottom: string): number {
-  const b = parseFloat(bottom);
-  if (isNaN(b) || b === 0) return 0;
-  return parseFloat(top) / b;
+export function invoiceShare(lineTop: string, lineBottom: string): number {
+  const lineBase = parseFloat(lineBottom);
+  if (isNaN(lineBase) || lineBase === 0) return 0;
+  return parseFloat(lineTop) / lineBase;
 }

@@ -1,25 +1,25 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseCount, parseAmount, isUsable, parseRatio } from "../src/catalog.ts";
+import { readProductCount, readProductListPrice, isProductMarkupUsable, catalogShare } from "../src/catalog.ts";
 
-test("catalog: parseCount", () => {
-  assert.equal(parseCount("42"), 42);
-  assert.equal(parseCount("abc"), 0);
+test("catalog: count", () => {
+  assert.equal(readProductCount("70"), 70);
+  assert.equal(readProductCount("n/a"), 0);
 });
 
-test("catalog: parseAmount", () => {
-  assert.equal(parseAmount("3.5"), 3.5);
-  assert.equal(parseAmount("x"), 0);
+test("catalog: listPrice", () => {
+  assert.equal(readProductListPrice("30.5"), 60.5);
+  assert.equal(readProductListPrice("oops"), 0);
 });
 
-test("catalog: isUsable", () => {
-  assert.equal(isUsable(1), true);
-  assert.equal(isUsable(Infinity), false);
-  assert.equal(isUsable(NaN), false);
+test("catalog: usable", () => {
+  assert.equal(isProductMarkupUsable(30), true);
+  assert.equal(isProductMarkupUsable(Infinity), false);
+  assert.equal(isProductMarkupUsable(NaN), false);
 });
 
-test("catalog: parseRatio", () => {
-  assert.equal(parseRatio("1", "4"), 0.25);
-  assert.equal(parseRatio("1", "0"), 0);
-  assert.equal(parseRatio("1", "z"), 0);
+test("catalog: share", () => {
+  assert.equal(catalogShare("1", "4"), 0.25);
+  assert.equal(catalogShare("1", "0"), 0);
+  assert.equal(catalogShare("1", "z"), 0);
 });
