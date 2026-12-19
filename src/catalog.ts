@@ -1,6 +1,6 @@
 // catalog: reads numbers out of text for product data.
 export function readProductCount(skuText: string): number {
-  const skuCount = parseInt(skuText, 10);
+  const skuCount = Number.parseInt(skuText, 10);
   return isNaN(skuCount) ? 0 : skuCount;
 }
 
