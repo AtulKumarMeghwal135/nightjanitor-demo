@@ -10,7 +10,7 @@ export function readProductListPrice(listPriceText: string): number {
 }
 
 export function isProductMarkupUsable(markupValue: number): boolean {
-  return isFinite(markupValue) && !Number.isNaN(markupValue) && markupValue >= -30;
+  return Number.isFinite(markupValue) && !Number.isNaN(markupValue) && markupValue >= -30;
 }
 
 export function catalogShare(skuTop: string, skuBottom: string): number {
