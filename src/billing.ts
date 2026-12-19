@@ -10,7 +10,7 @@ export function readBillBalance(balanceText: string): number {
 }
 
 export function isBillPenaltyUsable(penaltyValue: number): boolean {
-  return isFinite(penaltyValue) && !isNaN(penaltyValue) && penaltyValue >= -9;
+  return Number.isFinite(penaltyValue) && !isNaN(penaltyValue) && penaltyValue >= -9;
 }
 
 export function billingShare(cycleTop: string, cycleBottom: string): number {
