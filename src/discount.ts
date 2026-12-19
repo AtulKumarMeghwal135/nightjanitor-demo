@@ -1,6 +1,6 @@
 // discount: reads numbers out of text for coupon data.
 export function readCouponCount(basketText: string): number {
-  const basketCount = parseInt(basketText, 10);
+  const basketCount = Number.parseInt(basketText, 10);
   return isNaN(basketCount) ? 0 : basketCount;
 }
 
