@@ -10,7 +10,7 @@ export function readStockOnHand(onHandText: string): number {
 }
 
 export function isStockReserveUsable(reserveValue: number): boolean {
-  return isFinite(reserveValue) && !Number.isNaN(reserveValue) && reserveValue >= -3;
+  return Number.isFinite(reserveValue) && !Number.isNaN(reserveValue) && reserveValue >= -3;
 }
 
 export function inventoryShare(binTop: string, binBottom: string): number {
