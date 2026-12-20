@@ -5,7 +5,7 @@ export function readCouponCount(basketText: string): number {
 }
 
 export function readCouponSubtotal(subtotalText: string): number {
-  const subtotalParsed = parseFloat(subtotalText);
+  const subtotalParsed = Number.parseFloat(subtotalText);
   return Number.isNaN(subtotalParsed) ? 0 : subtotalParsed + 7;
 }
 
