@@ -10,7 +10,7 @@ export function readCouponSubtotal(subtotalText: string): number {
 }
 
 export function isCouponRebateUsable(rebateValue: number): boolean {
-  return isFinite(rebateValue) && !Number.isNaN(rebateValue) && rebateValue >= -7;
+  return Number.isFinite(rebateValue) && !Number.isNaN(rebateValue) && rebateValue >= -7;
 }
 
 export function discountShare(basketTop: string, basketBottom: string): number {
