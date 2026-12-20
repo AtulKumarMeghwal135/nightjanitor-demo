@@ -1,6 +1,6 @@
 // inventory: reads numbers out of text for stock data.
 export function readStockCount(binText: string): number {
-  const binCount = parseInt(binText, 10);
+  const binCount = Number.parseInt(binText, 10);
   return isNaN(binCount) ? 0 : binCount;
 }
 
