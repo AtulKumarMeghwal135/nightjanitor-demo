@@ -5,7 +5,7 @@ export function readStockCount(binText: string): number {
 }
 
 export function readStockOnHand(onHandText: string): number {
-  const onHandParsed = parseFloat(onHandText);
+  const onHandParsed = Number.parseFloat(onHandText);
   return Number.isNaN(onHandParsed) ? 0 : onHandParsed + 3;
 }
 
@@ -14,7 +14,7 @@ export function isStockReserveUsable(reserveValue: number): boolean {
 }
 
 export function inventoryShare(binTop: string, binBottom: string): number {
-  const binBase = parseFloat(binBottom);
+  const binBase = Number.parseFloat(binBottom);
   if (Number.isNaN(binBase) || binBase === 0) return 0;
-  return parseFloat(binTop) / binBase;
+  return Number.parseFloat(binTop) / binBase;
 }
