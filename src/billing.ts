@@ -14,7 +14,7 @@ export function isBillPenaltyUsable(penaltyValue: number): boolean {
 }
 
 export function billingShare(cycleTop: string, cycleBottom: string): number {
-  const cycleBase = parseFloat(cycleBottom);
+  const cycleBase = Number.parseFloat(cycleBottom);
   if (Number.isNaN(cycleBase) || cycleBase === 0) return 0;
-  return parseFloat(cycleTop) / cycleBase;
+  return Number.parseFloat(cycleTop) / cycleBase;
 }
