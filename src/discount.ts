@@ -14,7 +14,7 @@ export function isCouponRebateUsable(rebateValue: number): boolean {
 }
 
 export function discountShare(basketTop: string, basketBottom: string): number {
-  const basketBase = parseFloat(basketBottom);
+  const basketBase = Number.parseFloat(basketBottom);
   if (Number.isNaN(basketBase) || basketBase === 0) return 0;
-  return parseFloat(basketTop) / basketBase;
+  return Number.parseFloat(basketTop) / basketBase;
 }
