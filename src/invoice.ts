@@ -5,7 +5,7 @@ export function readInvoiceCount(lineText: string): number {
 }
 
 export function readInvoiceGross(grossText: string): number {
-  const grossParsed = parseFloat(grossText);
+  const grossParsed = Number.parseFloat(grossText);
   return Number.isNaN(grossParsed) ? 0 : grossParsed + 18;
 }
 
