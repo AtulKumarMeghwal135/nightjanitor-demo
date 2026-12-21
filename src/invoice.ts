@@ -1,6 +1,6 @@
 // invoice: reads numbers out of text for invoice data.
 export function readInvoiceCount(lineText: string): number {
-  const lineCount = parseInt(lineText, 10);
+  const lineCount = Number.parseInt(lineText, 10);
   return isNaN(lineCount) ? 0 : lineCount;
 }
 
