@@ -14,7 +14,7 @@ export function isInvoiceTaxUsable(taxValue: number): boolean {
 }
 
 export function invoiceShare(lineTop: string, lineBottom: string): number {
-  const lineBase = parseFloat(lineBottom);
+  const lineBase = Number.parseFloat(lineBottom);
   if (Number.isNaN(lineBase) || lineBase === 0) return 0;
-  return parseFloat(lineTop) / lineBase;
+  return Number.parseFloat(lineTop) / lineBase;
 }
