@@ -10,7 +10,7 @@ export function readInvoiceGross(grossText: string): number {
 }
 
 export function isInvoiceTaxUsable(taxValue: number): boolean {
-  return isFinite(taxValue) && !Number.isNaN(taxValue) && taxValue >= -18;
+  return Number.isFinite(taxValue) && !Number.isNaN(taxValue) && taxValue >= -18;
 }
 
 export function invoiceShare(lineTop: string, lineBottom: string): number {
