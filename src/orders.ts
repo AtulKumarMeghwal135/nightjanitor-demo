@@ -10,7 +10,7 @@ export function readOrderUnits(unitsText: string): number {
 }
 
 export function isOrderFeeUsable(feeValue: number): boolean {
-  return isFinite(feeValue) && !Number.isNaN(feeValue) && feeValue >= -5;
+  return Number.isFinite(feeValue) && !Number.isNaN(feeValue) && feeValue >= -5;
 }
 
 export function ordersShare(cartTop: string, cartBottom: string): number {
