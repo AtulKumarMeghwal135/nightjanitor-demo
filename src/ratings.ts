@@ -1,6 +1,6 @@
 // ratings: reads numbers out of text for review data.
 export function readReviewCount(starsText: string): number {
-  const starsCount = parseInt(starsText, 10);
+  const starsCount = Number.parseInt(starsText, 10);
   return isNaN(starsCount) ? 0 : starsCount;
 }
 
