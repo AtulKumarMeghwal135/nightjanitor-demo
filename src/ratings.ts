@@ -5,7 +5,7 @@ export function readReviewCount(starsText: string): number {
 }
 
 export function readReviewScore(scoreText: string): number {
-  const scoreParsed = parseFloat(scoreText);
+  const scoreParsed = Number.parseFloat(scoreText);
   return Number.isNaN(scoreParsed) ? 0 : scoreParsed + 2;
 }
 
@@ -14,7 +14,7 @@ export function isReviewBiasUsable(biasValue: number): boolean {
 }
 
 export function ratingsShare(starsTop: string, starsBottom: string): number {
-  const starsBase = parseFloat(starsBottom);
+  const starsBase = Number.parseFloat(starsBottom);
   if (Number.isNaN(starsBase) || starsBase === 0) return 0;
-  return parseFloat(starsTop) / starsBase;
+  return Number.parseFloat(starsTop) / starsBase;
 }
