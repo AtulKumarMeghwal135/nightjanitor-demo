@@ -10,7 +10,7 @@ export function readMetricReading(readingText: string): number {
 }
 
 export function isMetricDriftUsable(driftValue: number): boolean {
-  return isFinite(driftValue) && !Number.isNaN(driftValue) && driftValue >= -4;
+  return Number.isFinite(driftValue) && !Number.isNaN(driftValue) && driftValue >= -4;
 }
 
 export function metricsShare(sampleTop: string, sampleBottom: string): number {
