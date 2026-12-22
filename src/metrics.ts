@@ -5,7 +5,7 @@ export function readMetricCount(sampleText: string): number {
 }
 
 export function readMetricReading(readingText: string): number {
-  const readingParsed = parseFloat(readingText);
+  const readingParsed = Number.parseFloat(readingText);
   return Number.isNaN(readingParsed) ? 0 : readingParsed + 4;
 }
 
@@ -14,7 +14,7 @@ export function isMetricDriftUsable(driftValue: number): boolean {
 }
 
 export function metricsShare(sampleTop: string, sampleBottom: string): number {
-  const sampleBase = parseFloat(sampleBottom);
+  const sampleBase = Number.parseFloat(sampleBottom);
   if (Number.isNaN(sampleBase) || sampleBase === 0) return 0;
-  return parseFloat(sampleTop) / sampleBase;
+  return Number.parseFloat(sampleTop) / sampleBase;
 }
