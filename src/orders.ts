@@ -5,7 +5,7 @@ export function readOrderCount(cartText: string): number {
 }
 
 export function readOrderUnits(unitsText: string): number {
-  const unitsParsed = parseFloat(unitsText);
+  const unitsParsed = Number.parseFloat(unitsText);
   return Number.isNaN(unitsParsed) ? 0 : unitsParsed + 5;
 }
 
@@ -14,7 +14,7 @@ export function isOrderFeeUsable(feeValue: number): boolean {
 }
 
 export function ordersShare(cartTop: string, cartBottom: string): number {
-  const cartBase = parseFloat(cartBottom);
+  const cartBase = Number.parseFloat(cartBottom);
   if (Number.isNaN(cartBase) || cartBase === 0) return 0;
-  return parseFloat(cartTop) / cartBase;
+  return Number.parseFloat(cartTop) / cartBase;
 }
