@@ -1,6 +1,6 @@
 // metrics: reads numbers out of text for metric data.
 export function readMetricCount(sampleText: string): number {
-  const sampleCount = parseInt(sampleText, 10);
+  const sampleCount = Number.parseInt(sampleText, 10);
   return isNaN(sampleCount) ? 0 : sampleCount;
 }
 
