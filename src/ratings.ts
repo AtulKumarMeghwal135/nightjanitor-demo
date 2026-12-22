@@ -10,7 +10,7 @@ export function readReviewScore(scoreText: string): number {
 }
 
 export function isReviewBiasUsable(biasValue: number): boolean {
-  return isFinite(biasValue) && !Number.isNaN(biasValue) && biasValue >= -2;
+  return Number.isFinite(biasValue) && !Number.isNaN(biasValue) && biasValue >= -2;
 }
 
 export function ratingsShare(starsTop: string, starsBottom: string): number {
