@@ -1,6 +1,6 @@
 // orders: reads numbers out of text for order data.
 export function readOrderCount(cartText: string): number {
-  const cartCount = parseInt(cartText, 10);
+  const cartCount = Number.parseInt(cartText, 10);
   return isNaN(cartCount) ? 0 : cartCount;
 }
 
