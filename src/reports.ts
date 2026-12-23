@@ -1,6 +1,6 @@
 // reports: reads numbers out of text for report data.
 export function readReportCount(rowText: string): number {
-  const rowCount = parseInt(rowText, 10);
+  const rowCount = Number.parseInt(rowText, 10);
   return isNaN(rowCount) ? 0 : rowCount;
 }
 

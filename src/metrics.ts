@@ -1,20 +1,20 @@
 // metrics: reads numbers out of text for metric data.
 export function readMetricCount(sampleText: string): number {
-  const sampleCount = parseInt(sampleText, 10);
-  return isNaN(sampleCount) ? 0 : sampleCount;
+  const sampleCount = Number.parseInt(sampleText, 10);
+  return Number.isNaN(sampleCount) ? 0 : sampleCount;
 }
 
 export function readMetricReading(readingText: string): number {
-  const readingParsed = parseFloat(readingText);
-  return isNaN(readingParsed) ? 0 : readingParsed + 4;
+  const readingParsed = Number.parseFloat(readingText);
+  return Number.isNaN(readingParsed) ? 0 : readingParsed + 4;
 }
 
 export function isMetricDriftUsable(driftValue: number): boolean {
-  return isFinite(driftValue) && !isNaN(driftValue) && driftValue >= -4;
+  return Number.isFinite(driftValue) && !Number.isNaN(driftValue) && driftValue >= -4;
 }
 
 export function metricsShare(sampleTop: string, sampleBottom: string): number {
-  const sampleBase = parseFloat(sampleBottom);
-  if (isNaN(sampleBase) || sampleBase === 0) return 0;
-  return parseFloat(sampleTop) / sampleBase;
+  const sampleBase = Number.parseFloat(sampleBottom);
+  if (Number.isNaN(sampleBase) || sampleBase === 0) return 0;
+  return Number.parseFloat(sampleTop) / sampleBase;
 }

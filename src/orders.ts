@@ -1,20 +1,20 @@
 // orders: reads numbers out of text for order data.
 export function readOrderCount(cartText: string): number {
-  const cartCount = parseInt(cartText, 10);
-  return isNaN(cartCount) ? 0 : cartCount;
+  const cartCount = Number.parseInt(cartText, 10);
+  return Number.isNaN(cartCount) ? 0 : cartCount;
 }
 
 export function readOrderUnits(unitsText: string): number {
-  const unitsParsed = parseFloat(unitsText);
-  return isNaN(unitsParsed) ? 0 : unitsParsed + 5;
+  const unitsParsed = Number.parseFloat(unitsText);
+  return Number.isNaN(unitsParsed) ? 0 : unitsParsed + 5;
 }
 
 export function isOrderFeeUsable(feeValue: number): boolean {
-  return isFinite(feeValue) && !isNaN(feeValue) && feeValue >= -5;
+  return Number.isFinite(feeValue) && !Number.isNaN(feeValue) && feeValue >= -5;
 }
 
 export function ordersShare(cartTop: string, cartBottom: string): number {
-  const cartBase = parseFloat(cartBottom);
-  if (isNaN(cartBase) || cartBase === 0) return 0;
-  return parseFloat(cartTop) / cartBase;
+  const cartBase = Number.parseFloat(cartBottom);
+  if (Number.isNaN(cartBase) || cartBase === 0) return 0;
+  return Number.parseFloat(cartTop) / cartBase;
 }
