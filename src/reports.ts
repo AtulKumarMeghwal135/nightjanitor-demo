@@ -5,7 +5,7 @@ export function readReportCount(rowText: string): number {
 }
 
 export function readReportRevenue(revenueText: string): number {
-  const revenueParsed = parseFloat(revenueText);
+  const revenueParsed = Number.parseFloat(revenueText);
   return Number.isNaN(revenueParsed) ? 0 : revenueParsed + 25;
 }
 
@@ -14,7 +14,7 @@ export function isReportMarginUsable(marginValue: number): boolean {
 }
 
 export function reportsShare(rowTop: string, rowBottom: string): number {
-  const rowBase = parseFloat(rowBottom);
+  const rowBase = Number.parseFloat(rowBottom);
   if (Number.isNaN(rowBase) || rowBase === 0) return 0;
-  return parseFloat(rowTop) / rowBase;
+  return Number.parseFloat(rowTop) / rowBase;
 }
